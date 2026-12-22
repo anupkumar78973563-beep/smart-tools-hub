@@ -1,68 +1,118 @@
-<!doctype html>
-<html lang="en">
+!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free Hindi and English online calculators: age, GST and percentage calculator.">
-<title>Smart Tools Hub - Free Online Tools</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Tools Hub - Free online PDF compressor, image compressor and useful calculators.">
+<title>Smart Tools Hub - AMIT YOUTUBER</title>
 <style>
-:root{--blue:#2457d6;--ink:#172033;--muted:#657089;--bg:#f4f7fc;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(130deg,#1746b8,#4285f4);color:#fff;padding:28px 18px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(27px,6vw,40px)}header p{margin:0;opacity:.94}
-main{max-width:900px;margin:22px auto;padding:0 14px}.intro{text-align:center;color:var(--muted);margin:18px 0}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
-.card{background:var(--card);padding:19px;border-radius:16px;box-shadow:0 5px 22px #17203312}
-.card h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:9px;font-size:16px;background:#fff}
-button{border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;font-size:15px;margin-top:14px;width:100%;cursor:pointer}
-.result{margin-top:13px;padding:12px;background:#edf3ff;border-radius:9px;min-height:42px;font-weight:650;overflow-wrap:anywhere}
-.lang{max-width:130px;margin:14px auto 0}footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 12px}
+:root{--blue:#2457d6;--dark:#17233c;--bg:#f4f7fc;--card:#fff;--muted:#63708a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.5}
+header{background:linear-gradient(120deg,#183d9c,#3978ed);color:white;padding:28px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:30px}header p{margin:0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:white;padding:12px;position:sticky;top:0;box-shadow:0 2px 8px #15264b12;z-index:2}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:7px 10px}
+main{max-width:1000px;margin:22px auto;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 4px 18px #1a315510;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 12px}h3{margin:0 0 8px}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+input,select,button{font:inherit}input[type=file],input[type=number],input[type=date],select{width:100%;padding:10px;border:1px solid #cbd4e4;border-radius:8px;background:white}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{color:var(--muted);font-size:13px}.result{margin-top:12px;padding:10px;border-radius:8px;background:#eef4ff;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+section{scroll-margin-top:65px}
 </style>
 </head>
 <body>
-<header>
-<h1>Smart Tools Hub</h1>
-<p>Free Online Tools | मुफ्त ऑनलाइन टूल्स</p>
-<div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
-</header>
+<header><h1>Smart Tools Hub</h1><p>Free Online Tools • मुफ्त ऑनलाइन टूल</p></header>
+<nav><a href="#pdf">PDF Compressor</a><a href="#image">Image Compressor</a><a href="#calculators">Calculators</a></nav>
 <main>
-<p class="intro" id="intro">Simple, free calculators that work on your phone. कोई लॉगिन नहीं।</p>
-<section class="tools">
-<div class="card">
-<h2 id="ageTitle">Age Calculator</h2><p class="sub" id="ageSub">Calculate your age from date of birth.</p>
-<label id="dobLabel" for="dob">Date of birth</label><input type="date" id="dob">
-<button id="ageBtn" onclick="ageCalc()">Calculate Age</button><div class="result" id="ageResult" aria-live="polite">Your result will appear here.</div>
+<div class="grid">
+<section class="card" id="pdf">
+<h2>📄 PDF Compressor</h2><p class="note">By AMIT YOUTUBER</p>
+<p>PDF का आकार कम करें। फाइल आपके ब्राउज़र में प्रोसेस होती है।</p>
+<label for="pdfFile">PDF फाइल चुनें</label><input id="pdfFile" type="file" accept="application/pdf">
+<label for="pdfQuality">क्वालिटी</label><select id="pdfQuality"><option value="0.75">अच्छी क्वालिटी (संतुलित)</option><option value="0.55">छोटी फाइल (कम क्वालिटी)</option><option value="0.9">बेहतर क्वालिटी (बड़ी फाइल)</option></select>
+<button id="compressPdf">Compress PDF</button><div id="pdfStatus" class="result" aria-live="polite">अपनी PDF चुनें।</div>
+<p class="note">ध्यान दें: यह तरीका PDF पेजों को इमेज में बदलता है। टेक्स्ट कॉपी/सर्च करने की सुविधा और कुछ लिंक खो सकते हैं। स्कैन की गई PDF के लिए उपयोगी है।</p>
+</section>
+<section class="card" id="image">
+<h2>🖼️ Image Compressor</h2><p class="note">By AMIT YOUTUBER</p>
+<p>JPG, PNG या WEBP इमेज का आकार कम करें।</p>
+<label for="imageFile">इमेज चुनें</label><input id="imageFile" type="file" accept="image/*">
+<label for="imageQuality">क्वालिटी: <span id="qualityValue">70%</span></label><input id="imageQuality" type="range" min="20" max="95" value="70" style="width:100%">
+<label for="imageFormat">आउटपुट फॉर्मेट</label><select id="imageFormat"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select>
+<button id="compressImage">Compress Image</button><div id="imageStatus" class="result" aria-live="polite">अपनी इमेज चुनें।</div>
+<a id="imageDownload" style="display:none" download="compressed-image.jpg">Compressed image डाउनलोड करें</a>
+</section>
 </div>
-<div class="card">
-<h2 id="gstTitle">GST Calculator</h2><p class="sub" id="gstSub">Add GST to an amount or calculate included GST.</p>
-<label id="amountLabel" for="amount">Amount (₹)</label><input type="number" id="amount" min="0" step="0.01" placeholder="e.g. 1000">
-<label id="rateLabel" for="rate">GST rate</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
-<button id="gstBtn" onclick="gstCalc()">Calculate GST</button><div class="result" id="gstResult" aria-live="polite">Your result will appear here.</div>
-</div>
-<div class="card">
-<h2 id="pctTitle">Percentage Calculator</h2><p class="sub" id="pctSub">Find what percent one number is of another.</p>
-<label id="partLabel" for="part">Part / Value</label><input type="number" id="part" placeholder="e.g. 25">
-<label id="wholeLabel" for="whole">Total</label><input type="number" id="whole" placeholder="e.g. 200">
-<button id="pctBtn" onclick="pctCalc()">Calculate Percentage</button><div class="result" id="pctResult" aria-live="polite">Your result will appear here.</div>
+<section class="card" id="calculators">
+<h2>🧮 Free Calculators</h2>
+<div class="grid">
+<div><h3>Age Calculator</h3><p class="note">By AMIT YOUTUBER</p><label>Date of Birth</label><input id="dob" type="date"><button onclick="ageCalc()">Calculate Age</button><div id="ageResult" class="result"></div></div>
+<div><h3>GST Calculator</h3><p class="note">By AMIT YOUTUBER</p><label>Amount (₹)</label><input id="gstAmount" type="number" min="0" placeholder="उदाहरण: 1000"><label>GST Rate</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><button onclick="gstCalc()">Calculate GST</button><div id="gstResult" class="result"></div></div>
+<div><h3>Percentage Calculator</h3><p class="note">By AMIT YOUTUBER</p><label>Number</label><input id="percentNumber" type="number" placeholder="उदाहरण: 500"><label>Percentage (%)</label><input id="percentValue" type="number" placeholder="उदाहरण: 20"><button onclick="percentCalc()">Calculate</button><div id="percentResult" class="result"></div></div>
 </div>
 </section>
 </main>
-<footer>© <span id="year"></span> Smart Tools Hub · Free tools for everyone</footer>
+<footer><p>Smart Tools Hub | Free tools for everyone</p><p>Created &amp; Managed by AMIT YOUTUBER</p><p class="note">आपकी फाइलें इसी ब्राउज़र में प्रोसेस होती हैं; अपलोड नहीं की जातीं।</p></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const translations={
-en:{intro:"Simple, free calculators that work on your phone.",ageTitle:"Age Calculator",ageSub:"Calculate your age from date of birth.",dobLabel:"Date of birth",ageBtn:"Calculate Age",gstTitle:"GST Calculator",gstSub:"Add GST to an amount.",amountLabel:"Amount (₹)",rateLabel:"GST rate",gstBtn:"Calculate GST",pctTitle:"Percentage Calculator",pctSub:"Find what percent one number is of another.",partLabel:"Part / Value",wholeLabel:"Total",pctBtn:"Calculate Percentage",empty:"Please enter valid values.",future:"Date of birth cannot be in the future.",yourAge:"Your age is",years:"years",months:"months",days:"days",base:"Base amount",gst:"GST amount",total:"Total including GST",percentage:"Percentage"},
-hi:{intro:"आपके मोबाइल पर चलने वाले आसान और मुफ्त कैलकुलेटर।",ageTitle:"उम्र कैलकुलेटर",ageSub:"जन्मतिथि से अपनी उम्र जानें।",dobLabel:"जन्मतिथि",ageBtn:"उम्र निकालें",gstTitle:"GST कैलकुलेटर",gstSub:"रकम में GST जोड़ें।",amountLabel:"रकम (₹)",rateLabel:"GST दर",gstBtn:"GST निकालें",pctTitle:"प्रतिशत कैलकुलेटर",pctSub:"एक संख्या का दूसरी संख्या में प्रतिशत जानें।",partLabel:"भाग / संख्या",wholeLabel:"कुल संख्या",pctBtn:"प्रतिशत निकालें",empty:"कृपया सही जानकारी भरें।",future:"जन्मतिथि भविष्य की नहीं हो सकती।",yourAge:"आपकी उम्र है",years:"साल",months:"महीने",days:"दिन",base:"मूल रकम",gst:"GST रकम",total:"GST सहित कुल",percentage:"प्रतिशत"}
-};
-let L="en";function t(k){return translations[L][k]}
-document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("lang").addEventListener("change",e=>{L=e.target.value;for(const id of ["intro","ageTitle","ageSub","dobLabel","ageBtn","gstTitle","gstSub","amountLabel","rateLabel","gstBtn","pctTitle","pctSub","partLabel","wholeLabel","pctBtn"]){document.getElementById(id).textContent=t(id)}document.getElementById("ageResult").textContent=t("intro");document.getElementById("gstResult").textContent=t("intro");document.getElementById("pctResult").textContent=t("intro")});
-function ageCalc(){const v=document.getElementById("dob").value;if(!v){document.getElementById("ageResult").textContent=t("empty");return}const b=new Date(v+"T00:00:00"),now=new Date();if(b>now){document.getElementById("ageResult").textContent=t("future");return}let y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById("ageResult").textContent=`${t("yourAge")}: ${y} ${t("years")}, ${m} ${t("months")}, ${d} ${t("days")}.`}
-function gstCalc(){const a=Number(document.getElementById("amount").value),r=Number(document.getElementById("rate").value);if(!Number.isFinite(a)||a<0){document.getElementById("gstResult").textContent=t("empty");return}const g=a*r/100;document.getElementById("gstResult").textContent=`${t("base")}: ₹${a.toFixed(2)} | ${t("gst")}: ₹${g.toFixed(2)} | ${t("total")}: ₹${(a+g).toFixed(2)}`}
-function pctCalc(){const a=Number(document.getElementById("part").value),b=Number(document.getElementById("whole").value);if(!document.getElementById("part").value||!document.getElementById("whole").value||!Number.isFinite(a)||!Number.isFinite(b)||b===0){document.getElementById("pctResult").textContent=t("empty");return}document.getElementById("pctResult").textContent=`${t("percentage")}: ${(a/b*100).toFixed(2)}%`}
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+function bytes(n){return n<1024? n+' B':(n/1024).toFixed(1)+' KB';}
+$('compressPdf').addEventListener('click',async()=>{
+ const file=$('pdfFile').files[0],status=$('pdfStatus'),btn=$('compressPdf');
+ if(!file){status.textContent='पहले PDF फाइल चुनें।';return;}
+ if(!window.pdfjsLib||!window.jspdf){status.textContent='PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट चालू करके पेज रीफ्रेश करें।';return;}
+ btn.disabled=true;status.textContent='PDF तैयार हो रही है...';
+ try{
+  const data=new Uint8Array(await file.arrayBuffer());
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const {jsPDF}=window.jspdf;let out=null;
+  const quality=Number($('pdfQuality').value);
+  for(let p=1;p<=pdf.numPages;p++){
+   status.textContent=`पेज ${p} / ${pdf.numPages} प्रोसेस हो रहा है...`;
+   const page=await pdf.getPage(p),viewport=page.getViewport({scale:1.25});
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   canvas.width=Math.floor(viewport.width);canvas.height=Math.floor(viewport.height);
+   await page.render({canvasContext:ctx,viewport}).promise;
+   const img=canvas.toDataURL('image/jpeg',quality);
+   if(!out)out=new jsPDF({orientation:canvas.width>canvas.height?'landscape':'portrait',unit:'pt',format:[canvas.width,canvas.height],compress:true});
+   else out.addPage([canvas.width,canvas.height],canvas.width>canvas.height?'landscape':'portrait');
+   out.addImage(img,'JPEG',0,0,canvas.width,canvas.height,undefined,'FAST');
+   canvas.width=canvas.height=1;
+  }
+  const blob=out.output('blob'),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='compressed-'+file.name.replace(/\.pdf$/i,'')+'.pdf';a.click();
+  status.textContent=`पूरा हुआ! मूल फाइल: ${bytes(file.size)}\nनई फाइल: ${bytes(blob.size)}\nडाउनलोड शुरू हो गया है।`;
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){status.textContent='PDF प्रोसेस नहीं हुई: '+(e.message||'कृपया दूसरी PDF आज़माएँ।');}
+ finally{btn.disabled=false;}
+});
+$('imageQuality').addEventListener('input',e=>$('qualityValue').textContent=e.target.value+'%');
+$('compressImage').addEventListener('click',()=>{
+ const file=$('imageFile').files[0],status=$('imageStatus'),link=$('imageDownload');
+ if(!file){status.textContent='पहले इमेज चुनें।';return;}
+ if(!file.type.startsWith('image/')){status.textContent='कृपया सही इमेज फाइल चुनें।';return;}
+ const reader=new FileReader();
+ reader.onload=()=>{const img=new Image();img.onload=()=>{
+  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  canvas.getContext('2d').drawImage(img,0,0);
+  const mime=$('imageFormat').value,q=Number($('imageQuality').value)/100;
+  canvas.toBlob(blob=>{
+   if(!blob){status.textContent='इमेज कम्प्रेस नहीं हो सकी।';return;}
+   const url=URL.createObjectURL(blob);link.href=url;link.download='compressed-image.'+(mime==='image/webp'?'webp':'jpg');link.style.display='inline-block';
+   status.textContent=`मूल आकार: ${bytes(file.size)}\nनई इमेज: ${bytes(blob.size)}\nकमी: ${file.size?Math.max(0,((file.size-blob.size)/file.size*100)).toFixed(1):0}%`;
+  },mime,q);
+ };img.onerror=()=>status.textContent='इमेज पढ़ी नहीं जा सकी।';img.src=reader.result;};reader.readAsDataURL(file);
+});
+function ageCalc(){const v=$('dob').value;if(!v){$('ageResult').textContent='जन्म तारीख चुनें।';return;}const d=new Date(v+'T00:00:00'),t=new Date();if(d>t){$('ageResult').textContent='भविष्य की तारीख न चुनें।';return;}let y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),day=t.getDate()-d.getDate();if(day<0){m--;day+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}if(m<0){y--;m+=12;}$('ageResult').textContent=`आपकी उम्र: ${y} साल, ${m} महीने, ${day} दिन`;}
+function gstCalc(){const a=Number($('gstAmount').value),r=Number($('gstRate').value);if(!Number.isFinite(a)||a<0){$('gstResult').textContent='सही रकम डालें।';return;}const tax=a*r/100;$('gstResult').textContent=`GST: ₹${tax.toFixed(2)}\nकुल रकम: ₹${(a+tax).toFixed(2)}`;}
+function percentCalc(){const a=Number($('percentNumber').value),p=Number($('percentValue').value);if($('percentNumber').value===''||$('percentValue').value===''||!Number.isFinite(a)||!Number.isFinite(p)){$('percentResult').textContent='दोनों नंबर डालें।';return;}$('percentResult').textContent=`${p}% of ${a} = ${(a*p/100).toFixed(2)}`;}
 </script>
-</body>
-</html>
-<p>Created & Managed by AMIT</p>
-<p>Founder: AMIT</p>.AMIT YOUTUBE 
+</body></html>
