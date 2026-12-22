@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free Hindi and English online calculators: age, GST and percentage calculator.">
+<title>Smart Tools Hub - Free Online Tools</title>
+<style>
+:root{--blue:#2457d6;--ink:#172033;--muted:#657089;--bg:#f4f7fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(130deg,#1746b8,#4285f4);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(27px,6vw,40px)}header p{margin:0;opacity:.94}
+main{max-width:900px;margin:22px auto;padding:0 14px}.intro{text-align:center;color:var(--muted);margin:18px 0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
+.card{background:var(--card);padding:19px;border-radius:16px;box-shadow:0 5px 22px #17203312}
+.card h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 15px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #ccd4e2;border-radius:9px;font-size:16px;background:#fff}
+button{border:0;border-radius:9px;background:var(--blue);color:#fff;font-weight:700;padding:12px 16px;font-size:15px;margin-top:14px;width:100%;cursor:pointer}
+.result{margin-top:13px;padding:12px;background:#edf3ff;border-radius:9px;min-height:42px;font-weight:650;overflow-wrap:anywhere}
+.lang{max-width:130px;margin:14px auto 0}footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Smart Tools Hub</h1>
+<p>Free Online Tools | मुफ्त ऑनलाइन टूल्स</p>
+<div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+</header>
+<main>
+<p class="intro" id="intro">Simple, free calculators that work on your phone. कोई लॉगिन नहीं।</p>
+<section class="tools">
+<div class="card">
+<h2 id="ageTitle">Age Calculator</h2><p class="sub" id="ageSub">Calculate your age from date of birth.</p>
+<label id="dobLabel" for="dob">Date of birth</label><input type="date" id="dob">
+<button id="ageBtn" onclick="ageCalc()">Calculate Age</button><div class="result" id="ageResult" aria-live="polite">Your result will appear here.</div>
+</div>
+<div class="card">
+<h2 id="gstTitle">GST Calculator</h2><p class="sub" id="gstSub">Add GST to an amount or calculate included GST.</p>
+<label id="amountLabel" for="amount">Amount (₹)</label><input type="number" id="amount" min="0" step="0.01" placeholder="e.g. 1000">
+<label id="rateLabel" for="rate">GST rate</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select>
+<button id="gstBtn" onclick="gstCalc()">Calculate GST</button><div class="result" id="gstResult" aria-live="polite">Your result will appear here.</div>
+</div>
+<div class="card">
+<h2 id="pctTitle">Percentage Calculator</h2><p class="sub" id="pctSub">Find what percent one number is of another.</p>
+<label id="partLabel" for="part">Part / Value</label><input type="number" id="part" placeholder="e.g. 25">
+<label id="wholeLabel" for="whole">Total</label><input type="number" id="whole" placeholder="e.g. 200">
+<button id="pctBtn" onclick="pctCalc()">Calculate Percentage</button><div class="result" id="pctResult" aria-live="polite">Your result will appear here.</div>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> Smart Tools Hub · Free tools for everyone</footer>
+<script>
+const translations={
+en:{intro:"Simple, free calculators that work on your phone.",ageTitle:"Age Calculator",ageSub:"Calculate your age from date of birth.",dobLabel:"Date of birth",ageBtn:"Calculate Age",gstTitle:"GST Calculator",gstSub:"Add GST to an amount.",amountLabel:"Amount (₹)",rateLabel:"GST rate",gstBtn:"Calculate GST",pctTitle:"Percentage Calculator",pctSub:"Find what percent one number is of another.",partLabel:"Part / Value",wholeLabel:"Total",pctBtn:"Calculate Percentage",empty:"Please enter valid values.",future:"Date of birth cannot be in the future.",yourAge:"Your age is",years:"years",months:"months",days:"days",base:"Base amount",gst:"GST amount",total:"Total including GST",percentage:"Percentage"},
+hi:{intro:"आपके मोबाइल पर चलने वाले आसान और मुफ्त कैलकुलेटर।",ageTitle:"उम्र कैलकुलेटर",ageSub:"जन्मतिथि से अपनी उम्र जानें।",dobLabel:"जन्मतिथि",ageBtn:"उम्र निकालें",gstTitle:"GST कैलकुलेटर",gstSub:"रकम में GST जोड़ें।",amountLabel:"रकम (₹)",rateLabel:"GST दर",gstBtn:"GST निकालें",pctTitle:"प्रतिशत कैलकुलेटर",pctSub:"एक संख्या का दूसरी संख्या में प्रतिशत जानें।",partLabel:"भाग / संख्या",wholeLabel:"कुल संख्या",pctBtn:"प्रतिशत निकालें",empty:"कृपया सही जानकारी भरें।",future:"जन्मतिथि भविष्य की नहीं हो सकती।",yourAge:"आपकी उम्र है",years:"साल",months:"महीने",days:"दिन",base:"मूल रकम",gst:"GST रकम",total:"GST सहित कुल",percentage:"प्रतिशत"}
+};
+let L="en";function t(k){return translations[L][k]}
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("lang").addEventListener("change",e=>{L=e.target.value;for(const id of ["intro","ageTitle","ageSub","dobLabel","ageBtn","gstTitle","gstSub","amountLabel","rateLabel","gstBtn","pctTitle","pctSub","partLabel","wholeLabel","pctBtn"]){document.getElementById(id).textContent=t(id)}document.getElementById("ageResult").textContent=t("intro");document.getElementById("gstResult").textContent=t("intro");document.getElementById("pctResult").textContent=t("intro")});
+function ageCalc(){const v=document.getElementById("dob").value;if(!v){document.getElementById("ageResult").textContent=t("empty");return}const b=new Date(v+"T00:00:00"),now=new Date();if(b>now){document.getElementById("ageResult").textContent=t("future");return}let y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}document.getElementById("ageResult").textContent=`${t("yourAge")}: ${y} ${t("years")}, ${m} ${t("months")}, ${d} ${t("days")}.`}
+function gstCalc(){const a=Number(document.getElementById("amount").value),r=Number(document.getElementById("rate").value);if(!Number.isFinite(a)||a<0){document.getElementById("gstResult").textContent=t("empty");return}const g=a*r/100;document.getElementById("gstResult").textContent=`${t("base")}: ₹${a.toFixed(2)} | ${t("gst")}: ₹${g.toFixed(2)} | ${t("total")}: ₹${(a+g).toFixed(2)}`}
+function pctCalc(){const a=Number(document.getElementById("part").value),b=Number(document.getElementById("whole").value);if(!document.getElementById("part").value||!document.getElementById("whole").value||!Number.isFinite(a)||!Number.isFinite(b)||b===0){document.getElementById("pctResult").textContent=t("empty");return}document.getElementById("pctResult").textContent=`${t("percentage")}: ${(a/b*100).toFixed(2)}%`}
+</script>
+</body>
+</html>
